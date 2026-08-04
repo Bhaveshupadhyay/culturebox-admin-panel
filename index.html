@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Culture Box - Admin Panel</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/forms.css">
+    <link rel="stylesheet" href="/css/table.css">
+</head>
+<body class="dark-theme">
+    <div id="toast-container" class="toast-container"></div>
+    <div id="modal-container" class="modal-container"></div>
+
+    <!-- Login Screen -->
+    <div id="login-view" class="view hidden">
+        <div class="login-card material-card">
+            <div class="login-header">
+                <div class="brand-logo">
+                    <span class="brand-icon">🎬</span>
+                    <span class="brand-name">Culture Box</span>
+                </div>
+                <p class="login-subtitle">Admin Control Panel</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Email Address</label>
+                    <input type="email" id="username" name="username" placeholder="admin@culturebox.com" required>
+                    <span class="error-msg"></span>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                    <span class="error-msg"></span>
+                </div>
+                <button type="submit" class="btn btn-gradient btn-block">Sign In to Dashboard</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboard-view" class="view hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo">
+                    <span class="brand-icon">🎬</span>
+                    <div class="brand-text">
+                        <span class="brand-name">Culture Box</span>
+                        <span class="brand-badge">ADMIN</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#/movies" class="nav-item" data-route="movies">
+                    <span class="nav-icon">🍿</span>
+                    <span class="nav-label">Movies</span>
+                </a>
+                <a href="#/genres" class="nav-item" data-route="genres">
+                    <span class="nav-icon">🏷️</span>
+                    <span class="nav-label">Genres</span>
+                </a>
+                <a href="#/people" class="nav-item" data-route="people">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-label">People</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-chip">
+                    <div class="avatar">A</div>
+                    <div class="user-info">
+                        <span class="user-name">Admin User</span>
+                        <span class="user-role">Super Administrator</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="mobile-menu-btn" class="btn-icon">☰</button>
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+                <div class="topbar-right">
+                    <div class="status-indicator">
+                        <span class="pulse-dot"></span>
+                        <span>Backend Connected</span>
+                    </div>
+                    <button id="logout-btn" class="btn btn-outline btn-sm">Log Out</button>
+                </div>
+            </header>
+
+            <!-- Dynamic Page Content -->
+            <div id="app-content" class="app-content">
+                <!-- Pages get rendered here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script type="module" src="/js/main.js"></script>
+</body>
+</html>
